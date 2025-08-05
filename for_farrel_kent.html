@@ -1,0 +1,144 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for farrel k <3</title>
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(to bottom, #87cefa, #e0f6ff);
+        overflow: hidden;
+        height: 100vh;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        user-select: none;
+        position: relative;
+    }
+
+    .sun {
+        position: absolute;
+        top: 40px;
+        right: 40px;
+        width: 100px;
+        height: 100px;
+        background: radial-gradient(circle, #ffeb3b, #fbc02d);
+        border-radius: 50%;
+        box-shadow: 0 0 30px rgba(255, 235, 59, 0.8);
+        animation: floatSun 4s ease-in-out infinite alternate;
+        z-index: 2;
+    }
+    @keyframes floatSun {
+        from { transform: translateY(0); }
+        to { transform: translateY(10px); }
+    }
+
+    .cloud {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 50px;
+        animation: moveClouds linear infinite;
+        z-index: 1;
+    }
+    @keyframes moveClouds {
+        from { transform: translateX(-200px); }
+        to { transform: translateX(100vw); }
+    }
+    .cloud:before, .cloud:after {
+        content: '';
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 2rem;
+        animation: floatUp 3s ease-out forwards;
+        pointer-events: none;
+        z-index: 3;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="sun"></div>
+
+<script>
+const messages = [
+    "i love youu relll!!",
+    "you'll always be my angel",
+    "❤️",
+    "to forever; infinity and beyond",
+    "my one and only",
+    "❤️",
+    "you give the best hugs",
+    "i'll always love you",
+    "❤️",
+    "INCOMING HUUUUGSSSS",
+    "you're everything to me",
+    "my home, always is",
+    "❤️"
+];
+
+function createCloud(size, top, duration) {
+    const cloud = document.createElement('div');
+    cloud.className = 'cloud';
+    cloud.style.width = size + 'px';
+    cloud.style.height = size/2 + 'px';
+    cloud.style.top = top + 'px';
+    cloud.style.animationDuration = duration + 's';
+    
+    cloud.style.left = '-200px';
+    cloud.style.position = 'absolute';
+
+    const before = document.createElement('div');
+    before.style.width = size/1.5 + 'px';
+    before.style.height = size/1.5 + 'px';
+    before.style.left = '-30px';
+    before.style.top = '-15px';
+    before.style.background = 'white';
+    before.style.borderRadius = '50%';
+    before.style.position = 'absolute';
+    cloud.appendChild(before);
+
+    const after = document.createElement('div');
+    after.style.width = size/1.8 + 'px';
+    after.style.height = size/1.8 + 'px';
+    after.style.left = '50px';
+    after.style.top = '-10px';
+    after.style.background = 'white';
+    after.style.borderRadius = '50%';
+    after.style.position = 'absolute';
+    cloud.appendChild(after);
+
+    document.body.appendChild(cloud);
+
+    cloud.addEventListener('animationend', () => {
+        cloud.remove();
+        createCloud(size, top, duration);
+    });
+}
+
+createCloud(120, 100, 25);
+createCloud(200, 200, 40);
+createCloud(150, 300, 30);
+
+document.body.addEventListener("click", (e) => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = (e.clientX - 10) + "px";
+    heart.style.top = (e.clientY - 10) + "px";
+    heart.textContent = messages[Math.floor(Math.random() * messages.length)];
+    document.body.appendChild(heart);
+    
+    setTimeout(() => {
+        heart.remove();
+    }, 3000);
+});
+</script>
+
+</body>
+</html>
